@@ -1,0 +1,14 @@
+**
+!requirements.lock
+!parcelcut_sdk/
+!parcelcut_sdk/*.py
+!app/
+!app/*.py
+!engine/
+!engine/*.py
+!NOTICE.md
+!LICENSE
+**/__pycache__/
+**/*.db
+**/*.key
+**/*.pem

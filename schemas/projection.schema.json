@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "customer_id": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Customer Id",
+      "type": "integer"
+    },
+    "order": {
+      "additionalProperties": true,
+      "title": "Order",
+      "type": "object"
+    },
+    "order_id": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Order Id",
+      "type": "integer"
+    },
+    "purpose": {
+      "enum": [
+        "status",
+        "returns"
+      ],
+      "title": "Purpose",
+      "type": "string"
+    },
+    "store": {
+      "pattern": "^[a-z][a-z0-9-]{1,39}$",
+      "title": "Store",
+      "type": "string"
+    }
+  },
+  "required": [
+    "store",
+    "purpose",
+    "customer_id",
+    "order_id",
+    "order"
+  ],
+  "title": "Request",
+  "type": "object"
+}

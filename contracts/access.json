@@ -1,0 +1,17 @@
+{
+  "version": "pc/1",
+  "operation": "getOrder",
+  "views": {
+    "status": [
+      "/number",
+      "/status",
+      "/date_created_gmt"
+    ],
+    "returns": [
+      "/number",
+      "/status",
+      "/line_items/*/product_id",
+      "/line_items/*/quantity"
+    ]
+  }
+}

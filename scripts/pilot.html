@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';form-action 'none';base-uri 'none'">
+<title>Parcelcut | Order review</title>
+<style>
+*{box-sizing:border-box}
+body{background:#070707;color:#fafafa;margin:0;font:16px/1.4 Arial,Helvetica,sans-serif}
+main{max-width:1140px;width:90%;margin:auto;padding:32px 0 80px}
+header,footer,nav,.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{border-bottom:1px solid #555;padding-bottom:18px}
+.logo{display:inline-flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.05em;font-size:25px}
+.mono,.eyebrow,footer,pre,li,summary span,.count,.badge{font:14px/1.54 "SFMono-Regular",Consolas,"Liberation Mono",monospace}
+.eyebrow,footer,.mono{color:#bbb;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+h1,h2,p{margin:0}
+.top{margin:42px 0 32px}
+h1{font-size:clamp(46px,6.2vw,85px);letter-spacing:-.065em;line-height:1}
+p{color:#ccc;font-size:17px;margin:14px 0 0}
+.badge{background:#eee;color:#070707;font-weight:700;padding:8px 12px;white-space:nowrap}
+h2{font-size:26px;line-height:1.12;letter-spacing:-.035em}
+.tabs{display:flex;gap:0;margin-bottom:0;align-items:stretch}
+input{position:absolute;opacity:0;width:1px;height:1px}
+label{display:inline-block;border:1px solid #585858;padding:10px 24px;cursor:pointer;font-weight:bold;font-size:15px}
+input:checked+label{background:white;border-color:white;color:black}
+input:focus-visible+label,summary:focus-visible{outline:2px solid white;outline-offset:4px}
+.view{border:1px solid #585858;padding:0;display:none;background:#101010;grid-template-columns:1fr 1.3fr}
+#status:checked~.status,#returns:checked~.returns{display:grid}
+.rules,.body{padding:23px 28px}
+.rules{display:flex;flex-direction:column;align-items:flex-start;border-right:1px solid #444}
+.body{background:#080808}
+ul{list-style:none;margin:18px 0;padding:0}li{margin:6px 0;overflow-wrap:anywhere}
+.rules li:before{content:"+";color:#aaa;margin-right:12px}
+.count{margin-top:auto;color:#aaa}
+pre{margin:18px 0 4px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.result{display:flex;align-items:center;justify-content:space-between;gap:23px;border-block:1px solid #555;padding:26px 0;margin:32px 0 16px}
+.result p{font-size:15px;margin-top:8px}
+.numbers{display:flex;gap:32px}.numbers b{display:block;font-size:42px;letter-spacing:-.05em;line-height:1}.numbers small{display:block;color:#ccc;margin-top:8px;font-size:14px;white-space:nowrap}
+details{border-top:1px solid #383838}
+summary,.head{display:grid;grid-template-columns:2.7fr 1fr 1fr 20px;align-items:center;gap:14px;padding:14px 0}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary i:after{content:"+"}details[open] summary i:after{content:"−"}
+summary:hover,details[open]{background:#171717}
+details ul{border-left:2px solid white;padding-left:16px;margin:0 0 18px;color:#ccc}
+footer{margin-top:25px;border-top:1px solid #555;padding-top:20px;flex-wrap:wrap}
+@media(max-width:710px){
+main{width:91%;padding-top:19px}.logo{font-size:22px}header .mono{font-size:10px}
+.top,.result{flex-direction:column;align-items:flex-start}.top{margin:30px 0 22px}p{font-size:15px}
+.view{grid-template-columns:1fr}.rules{border-right:0;border-bottom:1px solid #444}.rules,.body{padding:16px}
+label{padding:9px 14px}li,pre{font-size:13px}.numbers{gap:40px}.numbers b{font-size:35px}
+summary,.head{grid-template-columns:1.6fr 1fr 1fr 12px;gap:6px}summary b{font-size:14px}.head{font-size:10px;letter-spacing:0}
+}
+</style>
+<main>
+<header><div class="logo"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><path fill="#fff" d="M2 9 18 1l6 3-16 9zM12 15l16-9 6 3-16 9zM2 12l14.5 8v15L2 27zM19.5 20L34 12v15l-14.5 8z"/></svg>Parcelcut</div><span class="mono">North &nbsp; / &nbsp; Synthetic store</span></header>
+<div class="top"><div><h1>Order disclosure</h1><p>Choose a support task to see the fields that leave the store.</p></div><span class="badge">2 / 2 VERIFIED</span></div>
+<div role="group" aria-label="Support task">
+<input type="radio" name="view" id="status" checked><label for="status">Order status</label>
+<input type="radio" name="view" id="returns"><label for="returns">Returns</label>
+@panels
+</div>
+<div class="result"><div><h2>Release review</h2><p>12 proposed changes. Expand a row to see the affected fields.</p></div>
+<div class="numbers"><div><b>@fail</b><small>Changes held</small></div><div><b>@miss</b><small>Missed by sample test</small></div></div></div>
+<div class="head eyebrow"><span>Change</span><span>Sample test</span><span>Parcelcut</span><span></span></div>
+@changes
+<footer><span>nullviper1 &nbsp; / &nbsp; pc 1.0</span><span>Contract @revision</span></footer>
+</main></html>

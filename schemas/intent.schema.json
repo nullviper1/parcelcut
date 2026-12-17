@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "status",
+        "returns",
+        "audit",
+        "metrics",
+        "retire"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "actor": {
+      "pattern": "^[a-z][a-z0-9-]{1,39}$",
+      "title": "Actor",
+      "type": "string"
+    },
+    "digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Digest",
+      "type": "string"
+    },
+    "store": {
+      "pattern": "^[a-z][a-z0-9-]{1,39}$",
+      "title": "Store",
+      "type": "string"
+    }
+  },
+  "required": [
+    "store",
+    "actor",
+    "action",
+    "digest"
+  ],
+  "title": "Intent",
+  "type": "object"
+}

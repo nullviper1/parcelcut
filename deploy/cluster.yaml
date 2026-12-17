@@ -1,0 +1,144 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: parcelcut-init
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: initialize
+          image: parcelcut:local
+          imagePullPolicy: IfNotPresent
+          command: ["python","-m","app.server"]
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          envFrom:
+            - configMapRef: {name: parcelcut-env}
+          volumeMounts:
+            - {name: config, mountPath: /etc/pc-config, readOnly: true}
+            - {name: pin, mountPath: /etc/pc-pin, readOnly: true}
+            - {name: database, mountPath: /etc/pc-db, readOnly: true}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: "1", memory: 384Mi}
+      volumes:
+        - name: config
+          configMap: {name: parcelcut-config}
+        - name: pin
+          configMap: {name: parcelcut-pin}
+        - name: database
+          secret: {secretName: parcelcut-database}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parcelcut
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: parcelcut}
+  strategy:
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  template:
+    metadata:
+      labels: {app: parcelcut}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: api
+          image: parcelcut:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8377}
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 3
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: {path: /live, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 3
+          startupProbe:
+            httpGet: {path: /ready, port: http}
+            failureThreshold: 25
+            periodSeconds: 3
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          envFrom:
+            - configMapRef: {name: parcelcut-env}
+          volumeMounts:
+            - {name: config, mountPath: /etc/pc-config, readOnly: true}
+            - {name: pin, mountPath: /etc/pc-pin, readOnly: true}
+            - {name: database, mountPath: /etc/pc-db, readOnly: true}
+          resources:
+            requests: {cpu: 100m, memory: 96Mi}
+            limits: {cpu: "1", memory: 384Mi}
+      volumes:
+        - name: config
+          configMap: {name: parcelcut-config}
+        - name: pin
+          configMap: {name: parcelcut-pin}
+        - name: database
+          secret: {secretName: parcelcut-database}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: parcelcut
+spec:
+  selector: {app: parcelcut}
+  ports:
+    - {port: 8377, targetPort: http}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: parcelcut
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: {app: parcelcut}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: merchant-workloads
+spec:
+  podSelector:
+    matchLabels: {app: parcelcut}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {parcelcut-client: "true"}
+      ports:
+        - {protocol: TCP, port: 8377}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {app: pc-postgres}
+      ports:
+        - {protocol: TCP, port: 5432}
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: kube-system}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}

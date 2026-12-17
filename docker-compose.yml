@@ -1,0 +1,35 @@
+services:
+  api:
+    build: .
+    image: parcelcut:local
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 96
+    mem_limit: 512m
+    tmpfs:
+      - /tmp:size=16m,nosuid,nodev,noexec,mode=1777
+    ports:
+      - "127.0.0.1:8377:8377"
+    environment:
+      PC_CONFIG: /etc/pc-config
+      PC_PIN: /etc/pc-root.pub
+      PC_DATABASE_FILE: /etc/pc-db
+    volumes:
+      - ./private/demo/config:/etc/pc-config:ro
+      - ./private/demo/root.pub:/etc/pc-root.pub:ro
+      - ./deploy/sqlite.url:/etc/pc-db:ro
+      - ledger:/var/lib/parcelcut
+    healthcheck:
+      test: ["CMD", "python", "-c", "import http.client as h; c=h.HTTPConnection('127.0.0.1',8377,timeout=2); c.request('GET','/ready'); assert c.getresponse().status==200"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    networks: [local]
+networks:
+  local:
+    internal: true
+volumes:
+  ledger: {}

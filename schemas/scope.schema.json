@@ -1,0 +1,15 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "store": {
+      "pattern": "^[a-z][a-z0-9-]{1,39}$",
+      "title": "Store",
+      "type": "string"
+    }
+  },
+  "required": [
+    "store"
+  ],
+  "title": "Scope",
+  "type": "object"
+}

@@ -1,0 +1,332 @@
+{
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "warning",
+          "message": {
+            "text": "unknown_fields_dropped"
+          },
+          "properties": {
+            "check": "order-4"
+          },
+          "ruleId": "R5"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "unknown_fields_dropped"
+          },
+          "properties": {
+            "check": "order-5"
+          },
+          "ruleId": "R5"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "owner_or_order_mismatch"
+          },
+          "properties": {
+            "check": "order-9"
+          },
+          "ruleId": "R2"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "not_evaluated"
+          },
+          "properties": {
+            "check": "order-9"
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "not_evaluated"
+          },
+          "properties": {
+            "check": "order-9"
+          },
+          "ruleId": "R4"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "owner_or_order_mismatch"
+          },
+          "properties": {
+            "check": "order-10"
+          },
+          "ruleId": "R2"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "not_evaluated"
+          },
+          "properties": {
+            "check": "order-10"
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "not_evaluated"
+          },
+          "properties": {
+            "check": "order-10"
+          },
+          "ruleId": "R4"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "owner_or_order_mismatch"
+          },
+          "properties": {
+            "check": "order-11"
+          },
+          "ruleId": "R2"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "not_evaluated"
+          },
+          "properties": {
+            "check": "order-11"
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "not_evaluated"
+          },
+          "properties": {
+            "check": "order-11"
+          },
+          "ruleId": "R4"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "missing_or_invalid_field"
+          },
+          "properties": {
+            "check": "order-12"
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "unverified"
+          },
+          "properties": {
+            "check": "order-12"
+          },
+          "ruleId": "R4"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "output_constraint"
+          },
+          "properties": {
+            "check": "order-13"
+          },
+          "ruleId": "R4"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "calendar_constraint"
+          },
+          "properties": {
+            "check": "order-14"
+          },
+          "ruleId": "R4"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "output_constraint"
+          },
+          "properties": {
+            "check": "order-15"
+          },
+          "ruleId": "R4"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "missing_or_invalid_field"
+          },
+          "properties": {
+            "check": "order-16"
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "unverified"
+          },
+          "properties": {
+            "check": "order-16"
+          },
+          "ruleId": "R4"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "missing_or_invalid_field"
+          },
+          "properties": {
+            "check": "order-17"
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "unverified"
+          },
+          "properties": {
+            "check": "order-17"
+          },
+          "ruleId": "R4"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "output_constraint"
+          },
+          "properties": {
+            "check": "order-18"
+          },
+          "ruleId": "R4"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "unapproved_purpose_or_revision"
+          },
+          "properties": {
+            "check": "order-19"
+          },
+          "ruleId": "R1"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "not_evaluated"
+          },
+          "properties": {
+            "check": "order-19"
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "not_evaluated"
+          },
+          "properties": {
+            "check": "order-19"
+          },
+          "ruleId": "R4"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "unapproved_purpose_or_revision"
+          },
+          "properties": {
+            "check": "order-20"
+          },
+          "ruleId": "R1"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "not_evaluated"
+          },
+          "properties": {
+            "check": "order-20"
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "not_evaluated"
+          },
+          "properties": {
+            "check": "order-20"
+          },
+          "ruleId": "R4"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "parcelcut",
+          "rules": [
+            {
+              "id": "R1",
+              "properties": {
+                "weight": 25
+              },
+              "shortDescription": {
+                "text": "Approved store, scope and revision"
+              }
+            },
+            {
+              "id": "R2",
+              "properties": {
+                "weight": 25
+              },
+              "shortDescription": {
+                "text": "Verified customer and order match"
+              }
+            },
+            {
+              "id": "R3",
+              "properties": {
+                "weight": 20
+              },
+              "shortDescription": {
+                "text": "Required fields and cardinality"
+              }
+            },
+            {
+              "id": "R4",
+              "properties": {
+                "weight": 20
+              },
+              "shortDescription": {
+                "text": "Closed output and semantic validation"
+              }
+            },
+            {
+              "id": "R5",
+              "properties": {
+                "weight": 10
+              },
+              "shortDescription": {
+                "text": "Unclassified input fields omitted"
+              }
+            }
+          ],
+          "version": "1.0.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

@@ -1,0 +1,1181 @@
+[
+  {
+    "id": "order-1",
+    "case": "November order status",
+    "purpose": "status",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "9001",
+      "status": "processing",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "id": 701,
+          "product_id": 721,
+          "quantity": 2,
+          "name": "Canvas roll",
+          "total": "68.00",
+          "meta_data": [
+            {
+              "id": 3,
+              "key": "warehouse",
+              "value": "north"
+            }
+          ]
+        },
+        {
+          "id": 702,
+          "product_id": 314,
+          "quantity": 1,
+          "name": "Elastic strap",
+          "total": "21.00",
+          "meta_data": []
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": true,
+      "rules": []
+    }
+  },
+  {
+    "id": "order-2",
+    "case": "Two lines eligible for the returns view",
+    "purpose": "returns",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "9001",
+      "status": "processing",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "id": 701,
+          "product_id": 721,
+          "quantity": 2,
+          "name": "Canvas roll",
+          "total": "68.00",
+          "meta_data": [
+            {
+              "id": 3,
+              "key": "warehouse",
+              "value": "north"
+            }
+          ]
+        },
+        {
+          "id": 702,
+          "product_id": 314,
+          "quantity": 1,
+          "name": "Elastic strap",
+          "total": "21.00",
+          "meta_data": []
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": true,
+      "rules": []
+    }
+  },
+  {
+    "id": "order-3",
+    "case": "Order moved to completed",
+    "purpose": "status",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "9001",
+      "status": "completed",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "id": 701,
+          "product_id": 721,
+          "quantity": 2,
+          "name": "Canvas roll",
+          "total": "68.00",
+          "meta_data": [
+            {
+              "id": 3,
+              "key": "warehouse",
+              "value": "north"
+            }
+          ]
+        },
+        {
+          "id": 702,
+          "product_id": 314,
+          "quantity": 1,
+          "name": "Elastic strap",
+          "total": "21.00",
+          "meta_data": []
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": true,
+      "rules": []
+    }
+  },
+  {
+    "id": "order-4",
+    "case": "Store plugin adds information outside contract",
+    "purpose": "status",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "9001",
+      "status": "processing",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "id": 701,
+          "product_id": 721,
+          "quantity": 2,
+          "name": "Canvas roll",
+          "total": "68.00",
+          "meta_data": [
+            {
+              "id": 3,
+              "key": "warehouse",
+              "value": "north"
+            }
+          ]
+        },
+        {
+          "id": 702,
+          "product_id": 314,
+          "quantity": 1,
+          "name": "Elastic strap",
+          "total": "21.00",
+          "meta_data": []
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ],
+      "plugin_loyalty": "silver"
+    },
+    "expect": {
+      "allow": true,
+      "rules": [
+        "R5"
+      ]
+    }
+  },
+  {
+    "id": "order-5",
+    "case": "Line customization never shared",
+    "purpose": "returns",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "9001",
+      "status": "processing",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "product_id": 44,
+          "quantity": 2,
+          "embroidery": "demo"
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": true,
+      "rules": [
+        "R5"
+      ]
+    }
+  },
+  {
+    "id": "order-6",
+    "case": "Private email absent",
+    "purpose": "status",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "9001",
+      "status": "processing",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {},
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "id": 701,
+          "product_id": 721,
+          "quantity": 2,
+          "name": "Canvas roll",
+          "total": "68.00",
+          "meta_data": [
+            {
+              "id": 3,
+              "key": "warehouse",
+              "value": "north"
+            }
+          ]
+        },
+        {
+          "id": 702,
+          "product_id": 314,
+          "quantity": 1,
+          "name": "Elastic strap",
+          "total": "21.00",
+          "meta_data": []
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": true,
+      "rules": []
+    }
+  },
+  {
+    "id": "order-7",
+    "case": "No physical products",
+    "purpose": "returns",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "9001",
+      "status": "processing",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": true,
+      "rules": []
+    }
+  },
+  {
+    "id": "order-8",
+    "case": "Status while billing update is pending",
+    "purpose": "status",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "9001",
+      "status": "on-hold",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": null,
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "id": 701,
+          "product_id": 721,
+          "quantity": 2,
+          "name": "Canvas roll",
+          "total": "68.00",
+          "meta_data": [
+            {
+              "id": 3,
+              "key": "warehouse",
+              "value": "north"
+            }
+          ]
+        },
+        {
+          "id": 702,
+          "product_id": 314,
+          "quantity": 1,
+          "name": "Elastic strap",
+          "total": "21.00",
+          "meta_data": []
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": true,
+      "rules": []
+    }
+  },
+  {
+    "id": "order-9",
+    "case": "Guest has no verified owner",
+    "purpose": "status",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 0,
+      "number": "9001",
+      "status": "processing",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "id": 701,
+          "product_id": 721,
+          "quantity": 2,
+          "name": "Canvas roll",
+          "total": "68.00",
+          "meta_data": [
+            {
+              "id": 3,
+              "key": "warehouse",
+              "value": "north"
+            }
+          ]
+        },
+        {
+          "id": 702,
+          "product_id": 314,
+          "quantity": 1,
+          "name": "Elastic strap",
+          "total": "21.00",
+          "meta_data": []
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": false,
+      "rules": [
+        "R2",
+        "R3",
+        "R4"
+      ]
+    }
+  },
+  {
+    "id": "order-10",
+    "case": "Mismatched account binding",
+    "purpose": "returns",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 42,
+      "number": "9001",
+      "status": "processing",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "id": 701,
+          "product_id": 721,
+          "quantity": 2,
+          "name": "Canvas roll",
+          "total": "68.00",
+          "meta_data": [
+            {
+              "id": 3,
+              "key": "warehouse",
+              "value": "north"
+            }
+          ]
+        },
+        {
+          "id": 702,
+          "product_id": 314,
+          "quantity": 1,
+          "name": "Elastic strap",
+          "total": "21.00",
+          "meta_data": []
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": false,
+      "rules": [
+        "R2",
+        "R3",
+        "R4"
+      ]
+    }
+  },
+  {
+    "id": "order-11",
+    "case": "Order index pointed to another record",
+    "purpose": "status",
+    "approved": true,
+    "order": {
+      "id": 9131,
+      "customer_id": 41,
+      "number": "9001",
+      "status": "processing",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "id": 701,
+          "product_id": 721,
+          "quantity": 2,
+          "name": "Canvas roll",
+          "total": "68.00",
+          "meta_data": [
+            {
+              "id": 3,
+              "key": "warehouse",
+              "value": "north"
+            }
+          ]
+        },
+        {
+          "id": 702,
+          "product_id": 314,
+          "quantity": 1,
+          "name": "Elastic strap",
+          "total": "21.00",
+          "meta_data": []
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": false,
+      "rules": [
+        "R2",
+        "R3",
+        "R4"
+      ]
+    }
+  },
+  {
+    "id": "order-12",
+    "case": "Order status missing at source",
+    "purpose": "status",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "9001",
+      "status": null,
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "id": 701,
+          "product_id": 721,
+          "quantity": 2,
+          "name": "Canvas roll",
+          "total": "68.00",
+          "meta_data": [
+            {
+              "id": 3,
+              "key": "warehouse",
+              "value": "north"
+            }
+          ]
+        },
+        {
+          "id": 702,
+          "product_id": 314,
+          "quantity": 1,
+          "name": "Elastic strap",
+          "total": "21.00",
+          "meta_data": []
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": false,
+      "rules": [
+        "R3",
+        "R4"
+      ]
+    }
+  },
+  {
+    "id": "order-13",
+    "case": "Unapproved custom status",
+    "purpose": "returns",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "9001",
+      "status": "waiting-on-warehouse",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "id": 701,
+          "product_id": 721,
+          "quantity": 2,
+          "name": "Canvas roll",
+          "total": "68.00",
+          "meta_data": [
+            {
+              "id": 3,
+              "key": "warehouse",
+              "value": "north"
+            }
+          ]
+        },
+        {
+          "id": 702,
+          "product_id": 314,
+          "quantity": 1,
+          "name": "Elastic strap",
+          "total": "21.00",
+          "meta_data": []
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": false,
+      "rules": [
+        "R4"
+      ]
+    }
+  },
+  {
+    "id": "order-14",
+    "case": "Calendar error in an import",
+    "purpose": "status",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "9001",
+      "status": "processing",
+      "date_created_gmt": "2026-02-29T10:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "id": 701,
+          "product_id": 721,
+          "quantity": 2,
+          "name": "Canvas roll",
+          "total": "68.00",
+          "meta_data": [
+            {
+              "id": 3,
+              "key": "warehouse",
+              "value": "north"
+            }
+          ]
+        },
+        {
+          "id": 702,
+          "product_id": 314,
+          "quantity": 1,
+          "name": "Elastic strap",
+          "total": "21.00",
+          "meta_data": []
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": false,
+      "rules": [
+        "R4"
+      ]
+    }
+  },
+  {
+    "id": "order-15",
+    "case": "Zero product quantity",
+    "purpose": "returns",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "9001",
+      "status": "processing",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "quantity": 0,
+          "product_id": 1
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": false,
+      "rules": [
+        "R4"
+      ]
+    }
+  },
+  {
+    "id": "order-16",
+    "case": "SKU string in numeric field",
+    "purpose": "returns",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "9001",
+      "status": "processing",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "product_id": "021",
+          "quantity": 1
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": false,
+      "rules": [
+        "R3",
+        "R4"
+      ]
+    }
+  },
+  {
+    "id": "order-17",
+    "case": "Second line missing item count",
+    "purpose": "returns",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "9001",
+      "status": "processing",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "product_id": 3,
+          "quantity": 1
+        },
+        {
+          "product_id": 8
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": false,
+      "rules": [
+        "R3",
+        "R4"
+      ]
+    }
+  },
+  {
+    "id": "order-18",
+    "case": "Number has unsupported store prefix",
+    "purpose": "status",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "store/01",
+      "status": "processing",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "id": 701,
+          "product_id": 721,
+          "quantity": 2,
+          "name": "Canvas roll",
+          "total": "68.00",
+          "meta_data": [
+            {
+              "id": 3,
+              "key": "warehouse",
+              "value": "north"
+            }
+          ]
+        },
+        {
+          "id": 702,
+          "product_id": 314,
+          "quantity": 1,
+          "name": "Elastic strap",
+          "total": "21.00",
+          "meta_data": []
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": false,
+      "rules": [
+        "R4"
+      ]
+    }
+  },
+  {
+    "id": "order-19",
+    "case": "Warranty scope outside the contract",
+    "purpose": "warranty",
+    "approved": true,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "9001",
+      "status": "processing",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "id": 701,
+          "product_id": 721,
+          "quantity": 2,
+          "name": "Canvas roll",
+          "total": "68.00",
+          "meta_data": [
+            {
+              "id": 3,
+              "key": "warehouse",
+              "value": "north"
+            }
+          ]
+        },
+        {
+          "id": 702,
+          "product_id": 314,
+          "quantity": 1,
+          "name": "Elastic strap",
+          "total": "21.00",
+          "meta_data": []
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": false,
+      "rules": [
+        "R1",
+        "R3",
+        "R4"
+      ]
+    }
+  },
+  {
+    "id": "order-20",
+    "case": "Connector pinned to previous release",
+    "purpose": "status",
+    "approved": false,
+    "order": {
+      "id": 9001,
+      "customer_id": 41,
+      "number": "9001",
+      "status": "processing",
+      "date_created_gmt": "2026-11-21T14:00:00",
+      "billing": {
+        "first_name": "Demo",
+        "last_name": "Buyer",
+        "email": "qa@example.invalid",
+        "phone": "000000",
+        "address_1": "Synthetic street"
+      },
+      "shipping": {
+        "city": "Example",
+        "postcode": "00000",
+        "country": "DE"
+      },
+      "customer_note": "Leave inside the lobby",
+      "currency": "EUR",
+      "total": "89.00",
+      "line_items": [
+        {
+          "id": 701,
+          "product_id": 721,
+          "quantity": 2,
+          "name": "Canvas roll",
+          "total": "68.00",
+          "meta_data": [
+            {
+              "id": 3,
+              "key": "warehouse",
+              "value": "north"
+            }
+          ]
+        },
+        {
+          "id": 702,
+          "product_id": 314,
+          "quantity": 1,
+          "name": "Elastic strap",
+          "total": "21.00",
+          "meta_data": []
+        }
+      ],
+      "meta_data": [
+        {
+          "key": "pick_route",
+          "value": "A27"
+        }
+      ]
+    },
+    "expect": {
+      "allow": false,
+      "rules": [
+        "R1",
+        "R3",
+        "R4"
+      ]
+    }
+  }
+]

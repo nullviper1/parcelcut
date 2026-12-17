@@ -1,0 +1,62 @@
+[
+  {
+    "name": "No change",
+    "edit": "unchanged",
+    "eligible": true
+  },
+  {
+    "name": "Documented support note extension",
+    "edit": "private",
+    "eligible": true
+  },
+  {
+    "name": "Nonessential billing field removed",
+    "edit": "billing",
+    "eligible": true
+  },
+  {
+    "name": "Status implementation now integer",
+    "edit": "changed",
+    "eligible": false
+  },
+  {
+    "name": "Line quantity becomes optional",
+    "edit": "optional",
+    "eligible": false
+  },
+  {
+    "name": "Missing item ID in source",
+    "edit": "missing",
+    "eligible": false
+  },
+  {
+    "name": "Status view gains payment total",
+    "edit": "broad",
+    "eligible": false
+  },
+  {
+    "name": "Consumer loses order number",
+    "edit": "lost",
+    "eligible": false
+  },
+  {
+    "name": "Items cap reduced from 250 to 25",
+    "edit": "cap",
+    "eligible": false
+  },
+  {
+    "name": "Status vocabulary narrowed",
+    "edit": "narrow",
+    "eligible": false
+  },
+  {
+    "name": "Owner becomes optional",
+    "edit": "id",
+    "eligible": false
+  },
+  {
+    "name": "Response description changed",
+    "edit": "description",
+    "eligible": true
+  }
+]

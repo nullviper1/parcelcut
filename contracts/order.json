@@ -1,0 +1,227 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Merchant order adapter",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/wc/v3/orders/{id}": {
+      "get": {
+        "operationId": "getOrder",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized order",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Order": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "customer_id": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "number": {
+            "type": "string",
+            "maxLength": 24,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "processing",
+              "on-hold",
+              "completed",
+              "cancelled",
+              "refunded",
+              "failed",
+              "trash"
+            ]
+          },
+          "date_created_gmt": {
+            "type": "string",
+            "maxLength": 19,
+            "minLength": 19,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}$"
+          },
+          "customer_note": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "billing": {
+            "type": "object",
+            "properties": {
+              "first_name": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "last_name": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "email": {
+                "type": "string",
+                "maxLength": 254
+              },
+              "address_1": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "phone": {
+                "type": "string",
+                "maxLength": 64
+              }
+            }
+          },
+          "shipping": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "postcode": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "country": {
+                "type": "string",
+                "maxLength": 2
+              }
+            }
+          },
+          "total": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "currency": {
+            "type": "string",
+            "maxLength": 3
+          },
+          "meta_data": {
+            "type": "array",
+            "maxItems": 250,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "value": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              }
+            }
+          },
+          "line_items": {
+            "type": "array",
+            "maxItems": 250,
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "customer_id",
+          "number",
+          "status",
+          "date_created_gmt",
+          "line_items"
+        ]
+      },
+      "Item": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "product_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "total": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "meta_data": {
+            "type": "array",
+            "maxItems": 250,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "value": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "product_id",
+          "quantity"
+        ]
+      }
+    }
+  }
+}

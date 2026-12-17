@@ -1,0 +1,21 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "member": {
+      "pattern": "^[a-z][a-z0-9-]{1,39}$",
+      "title": "Member",
+      "type": "string"
+    },
+    "store": {
+      "pattern": "^[a-z][a-z0-9-]{1,39}$",
+      "title": "Store",
+      "type": "string"
+    }
+  },
+  "required": [
+    "store",
+    "member"
+  ],
+  "title": "Retire",
+  "type": "object"
+}

@@ -1,0 +1,20 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "expires": {
+      "title": "Expires",
+      "type": "integer"
+    },
+    "token": {
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "title": "Token",
+      "type": "string"
+    }
+  },
+  "required": [
+    "token",
+    "expires"
+  ],
+  "title": "Grant",
+  "type": "object"
+}

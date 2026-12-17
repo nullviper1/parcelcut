@@ -1,0 +1,42 @@
+# Empty, disposable integration database. Do not use for persistent deployments.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pc-postgres
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: pc-postgres}
+  template:
+    metadata:
+      labels: {app: pc-postgres}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          imagePullPolicy: IfNotPresent
+          env:
+            - {name: POSTGRES_USER, value: merchant}
+            - {name: POSTGRES_DB, value: ledger}
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: pc-test, key: password}
+          readinessProbe:
+            exec:
+              command: ["pg_isready","-h","127.0.0.1","-U","merchant","-d","ledger"]
+            periodSeconds: 3
+          volumeMounts:
+            - {name: scratch, mountPath: /var/lib/postgresql/data}
+      volumes:
+        - name: scratch
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pc-postgres
+spec:
+  selector: {app: pc-postgres}
+  ports:
+    - {port: 5432, targetPort: 5432}

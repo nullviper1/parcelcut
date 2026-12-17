@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "line_items": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "product_id": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "quantity": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "product_id",
+          "quantity"
+        ],
+        "type": "object"
+      },
+      "maxItems": 250,
+      "minItems": 0,
+      "type": "array"
+    },
+    "number": {
+      "maxLength": 24,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "processing",
+        "on-hold",
+        "completed",
+        "cancelled",
+        "refunded",
+        "failed",
+        "trash"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "line_items",
+    "number",
+    "status"
+  ],
+  "type": "object"
+}

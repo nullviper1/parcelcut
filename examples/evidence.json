@@ -1,0 +1,267 @@
+{
+  "first_verified_ms": 477.7,
+  "leaves": 27,
+  "migrations": [
+    {
+      "baseline": true,
+      "changes": [
+        {
+          "blocks": true,
+          "change": "expanded_access",
+          "path": "/total",
+          "scope": "status"
+        }
+      ],
+      "edit": "broad",
+      "eligible": false,
+      "name": "Status view gains payment total",
+      "observed": false
+    },
+    {
+      "baseline": false,
+      "changes": [
+        {
+          "blocks": true,
+          "change": "shape_changed",
+          "path": "/status",
+          "scope": "returns"
+        },
+        {
+          "blocks": true,
+          "change": "shape_changed",
+          "path": "/status",
+          "scope": "status"
+        }
+      ],
+      "edit": "changed",
+      "eligible": false,
+      "name": "Status implementation now integer",
+      "observed": false
+    },
+    {
+      "baseline": true,
+      "changes": [
+        {
+          "blocks": true,
+          "change": "shape_changed",
+          "path": "/line_items/*/quantity",
+          "scope": "returns"
+        }
+      ],
+      "edit": "optional",
+      "eligible": false,
+      "name": "Line quantity becomes optional",
+      "observed": false
+    },
+    {
+      "baseline": true,
+      "changes": [
+        {
+          "blocks": true,
+          "change": "source_missing",
+          "path": "/line_items/*/product_id",
+          "scope": "returns"
+        }
+      ],
+      "edit": "missing",
+      "eligible": false,
+      "name": "Missing item ID in source",
+      "observed": false
+    },
+    {
+      "baseline": true,
+      "changes": [
+        {
+          "blocks": true,
+          "change": "consumer_field_lost",
+          "path": "/number",
+          "scope": "returns"
+        }
+      ],
+      "edit": "lost",
+      "eligible": false,
+      "name": "Consumer loses order number",
+      "observed": false
+    },
+    {
+      "baseline": true,
+      "changes": [
+        {
+          "blocks": true,
+          "change": "shape_changed",
+          "path": "/line_items/*/product_id",
+          "scope": "returns"
+        },
+        {
+          "blocks": true,
+          "change": "shape_changed",
+          "path": "/line_items/*/quantity",
+          "scope": "returns"
+        },
+        {
+          "blocks": false,
+          "change": "excluded",
+          "path": "/line_items/*/id",
+          "scope": "none"
+        },
+        {
+          "blocks": false,
+          "change": "excluded",
+          "path": "/line_items/*/meta_data/*/id",
+          "scope": "none"
+        },
+        {
+          "blocks": false,
+          "change": "excluded",
+          "path": "/line_items/*/meta_data/*/key",
+          "scope": "none"
+        },
+        {
+          "blocks": false,
+          "change": "excluded",
+          "path": "/line_items/*/meta_data/*/value",
+          "scope": "none"
+        },
+        {
+          "blocks": false,
+          "change": "excluded",
+          "path": "/line_items/*/name",
+          "scope": "none"
+        },
+        {
+          "blocks": false,
+          "change": "excluded",
+          "path": "/line_items/*/total",
+          "scope": "none"
+        }
+      ],
+      "edit": "cap",
+      "eligible": false,
+      "name": "Items cap reduced from 250 to 25",
+      "observed": false
+    },
+    {
+      "baseline": true,
+      "changes": [
+        {
+          "blocks": true,
+          "change": "shape_changed",
+          "path": "/status",
+          "scope": "returns"
+        },
+        {
+          "blocks": true,
+          "change": "shape_changed",
+          "path": "/status",
+          "scope": "status"
+        }
+      ],
+      "edit": "narrow",
+      "eligible": false,
+      "name": "Status vocabulary narrowed",
+      "observed": false
+    },
+    {
+      "baseline": true,
+      "changes": [
+        {
+          "blocks": true,
+          "change": "identity_changed",
+          "path": "/customer_id",
+          "scope": "all"
+        }
+      ],
+      "edit": "id",
+      "eligible": false,
+      "name": "Owner becomes optional",
+      "observed": false
+    },
+    {
+      "baseline": true,
+      "changes": [],
+      "edit": "unchanged",
+      "eligible": true,
+      "name": "No change",
+      "observed": true
+    },
+    {
+      "baseline": true,
+      "changes": [
+        {
+          "blocks": false,
+          "change": "excluded",
+          "path": "/staff_note",
+          "scope": "none"
+        }
+      ],
+      "edit": "private",
+      "eligible": true,
+      "name": "Documented support note extension",
+      "observed": true
+    },
+    {
+      "baseline": true,
+      "changes": [
+        {
+          "blocks": false,
+          "change": "excluded",
+          "path": "/billing/phone",
+          "scope": "none"
+        }
+      ],
+      "edit": "billing",
+      "eligible": true,
+      "name": "Nonessential billing field removed",
+      "observed": true
+    },
+    {
+      "baseline": true,
+      "changes": [],
+      "edit": "description",
+      "eligible": true,
+      "name": "Response description changed",
+      "observed": true
+    }
+  ],
+  "missed": 7,
+  "revision": "46fcee7aa51096ccc848443891b297ad7566259bafe06104ca0fe8ac480bff66",
+  "stops": 8,
+  "tasks": {
+    "returns": {
+      "allowed": [
+        "/line_items/*/product_id",
+        "/line_items/*/quantity",
+        "/number",
+        "/status"
+      ],
+      "bytes": 118,
+      "example": {
+        "line_items": [
+          {
+            "product_id": 721,
+            "quantity": 2
+          },
+          {
+            "product_id": 314,
+            "quantity": 1
+          }
+        ],
+        "number": "9001",
+        "status": "processing"
+      }
+    },
+    "status": {
+      "allowed": [
+        "/date_created_gmt",
+        "/number",
+        "/status"
+      ],
+      "bytes": 80,
+      "example": {
+        "date_created_gmt": "2026-11-21T14:00:00",
+        "number": "9001",
+        "status": "processing"
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "$defs": {
+    "Challenge": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "status",
+            "returns",
+            "audit",
+            "metrics",
+            "retire"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "actor": {
+          "pattern": "^[a-z][a-z0-9-]{1,39}$",
+          "title": "Actor",
+          "type": "string"
+        },
+        "deployment": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Deployment",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "expires": {
+          "title": "Expires",
+          "type": "integer"
+        },
+        "nonce": {
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Nonce",
+          "type": "string"
+        },
+        "store": {
+          "pattern": "^[a-z][a-z0-9-]{1,39}$",
+          "title": "Store",
+          "type": "string"
+        }
+      },
+      "required": [
+        "store",
+        "actor",
+        "action",
+        "digest",
+        "deployment",
+        "nonce",
+        "expires"
+      ],
+      "title": "Challenge",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "$ref": "#/$defs/Challenge"
+    },
+    "signature": {
+      "pattern": "^[0-9a-f]{128}$",
+      "title": "Signature",
+      "type": "string"
+    }
+  },
+  "required": [
+    "data",
+    "signature"
+  ],
+  "title": "Signed[Challenge]",
+  "type": "object"
+}

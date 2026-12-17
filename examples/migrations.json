@@ -1,0 +1,222 @@
+[
+  {
+    "baseline": true,
+    "changes": [],
+    "edit": "unchanged",
+    "eligible": true,
+    "name": "No change",
+    "observed": true
+  },
+  {
+    "baseline": true,
+    "changes": [
+      {
+        "blocks": false,
+        "change": "excluded",
+        "path": "/staff_note",
+        "scope": "none"
+      }
+    ],
+    "edit": "private",
+    "eligible": true,
+    "name": "Documented support note extension",
+    "observed": true
+  },
+  {
+    "baseline": true,
+    "changes": [
+      {
+        "blocks": false,
+        "change": "excluded",
+        "path": "/billing/phone",
+        "scope": "none"
+      }
+    ],
+    "edit": "billing",
+    "eligible": true,
+    "name": "Nonessential billing field removed",
+    "observed": true
+  },
+  {
+    "baseline": false,
+    "changes": [
+      {
+        "blocks": true,
+        "change": "shape_changed",
+        "path": "/status",
+        "scope": "returns"
+      },
+      {
+        "blocks": true,
+        "change": "shape_changed",
+        "path": "/status",
+        "scope": "status"
+      }
+    ],
+    "edit": "changed",
+    "eligible": false,
+    "name": "Status implementation now integer",
+    "observed": false
+  },
+  {
+    "baseline": true,
+    "changes": [
+      {
+        "blocks": true,
+        "change": "shape_changed",
+        "path": "/line_items/*/quantity",
+        "scope": "returns"
+      }
+    ],
+    "edit": "optional",
+    "eligible": false,
+    "name": "Line quantity becomes optional",
+    "observed": false
+  },
+  {
+    "baseline": true,
+    "changes": [
+      {
+        "blocks": true,
+        "change": "source_missing",
+        "path": "/line_items/*/product_id",
+        "scope": "returns"
+      }
+    ],
+    "edit": "missing",
+    "eligible": false,
+    "name": "Missing item ID in source",
+    "observed": false
+  },
+  {
+    "baseline": true,
+    "changes": [
+      {
+        "blocks": true,
+        "change": "expanded_access",
+        "path": "/total",
+        "scope": "status"
+      }
+    ],
+    "edit": "broad",
+    "eligible": false,
+    "name": "Status view gains payment total",
+    "observed": false
+  },
+  {
+    "baseline": true,
+    "changes": [
+      {
+        "blocks": true,
+        "change": "consumer_field_lost",
+        "path": "/number",
+        "scope": "returns"
+      }
+    ],
+    "edit": "lost",
+    "eligible": false,
+    "name": "Consumer loses order number",
+    "observed": false
+  },
+  {
+    "baseline": true,
+    "changes": [
+      {
+        "blocks": true,
+        "change": "shape_changed",
+        "path": "/line_items/*/product_id",
+        "scope": "returns"
+      },
+      {
+        "blocks": true,
+        "change": "shape_changed",
+        "path": "/line_items/*/quantity",
+        "scope": "returns"
+      },
+      {
+        "blocks": false,
+        "change": "excluded",
+        "path": "/line_items/*/id",
+        "scope": "none"
+      },
+      {
+        "blocks": false,
+        "change": "excluded",
+        "path": "/line_items/*/meta_data/*/id",
+        "scope": "none"
+      },
+      {
+        "blocks": false,
+        "change": "excluded",
+        "path": "/line_items/*/meta_data/*/key",
+        "scope": "none"
+      },
+      {
+        "blocks": false,
+        "change": "excluded",
+        "path": "/line_items/*/meta_data/*/value",
+        "scope": "none"
+      },
+      {
+        "blocks": false,
+        "change": "excluded",
+        "path": "/line_items/*/name",
+        "scope": "none"
+      },
+      {
+        "blocks": false,
+        "change": "excluded",
+        "path": "/line_items/*/total",
+        "scope": "none"
+      }
+    ],
+    "edit": "cap",
+    "eligible": false,
+    "name": "Items cap reduced from 250 to 25",
+    "observed": false
+  },
+  {
+    "baseline": true,
+    "changes": [
+      {
+        "blocks": true,
+        "change": "shape_changed",
+        "path": "/status",
+        "scope": "returns"
+      },
+      {
+        "blocks": true,
+        "change": "shape_changed",
+        "path": "/status",
+        "scope": "status"
+      }
+    ],
+    "edit": "narrow",
+    "eligible": false,
+    "name": "Status vocabulary narrowed",
+    "observed": false
+  },
+  {
+    "baseline": true,
+    "changes": [
+      {
+        "blocks": true,
+        "change": "identity_changed",
+        "path": "/customer_id",
+        "scope": "all"
+      }
+    ],
+    "edit": "id",
+    "eligible": false,
+    "name": "Owner becomes optional",
+    "observed": false
+  },
+  {
+    "baseline": true,
+    "changes": [],
+    "edit": "description",
+    "eligible": true,
+    "name": "Response description changed",
+    "observed": true
+  }
+]

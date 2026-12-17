@@ -1,3 +1,18 @@
+[build-system]
+requires = ["hatchling==1.28.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "parcelcut-sdk"
+version = "1.0.0"
+description = "Sign requests to a merchant-operated Parcelcut order boundary"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["cryptography==51.0.1","httpx==0.29.0","pydantic==2.14.4"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["parcelcut_sdk"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"

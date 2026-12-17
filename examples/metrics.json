@@ -1,0 +1,20 @@
+{
+  "baseline_missed": 7,
+  "calls": 1000,
+  "cases": 20,
+  "f1": 1.0,
+  "fn": 0,
+  "fp": 0,
+  "gate_missed": 0,
+  "input_bytes": 4728,
+  "migrations": 12,
+  "mismatches": [],
+  "output_bytes": 654,
+  "p50_ms": 0.0919,
+  "p95_ms": 0.1158,
+  "precision": 1.0,
+  "recall": 1.0,
+  "tn": 8,
+  "tp": 12,
+  "unsafe": 8
+}

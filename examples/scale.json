@@ -1,0 +1,38 @@
+[
+  {
+    "count": 100,
+    "mode": "static",
+    "ops_per_sec": 2247.4,
+    "p50_ms": 0.3181,
+    "p95_ms": 0.9231,
+    "p99_ms": 1.4063,
+    "workers": 1
+  },
+  {
+    "count": 100,
+    "mode": "compiled",
+    "ops_per_sec": 1006.56,
+    "p50_ms": 1.0736,
+    "p95_ms": 2.2603,
+    "p99_ms": 2.3968,
+    "workers": 1
+  },
+  {
+    "count": 100,
+    "mode": "signed_http",
+    "ops_per_sec": 45.02,
+    "p50_ms": 21.2248,
+    "p95_ms": 26.3139,
+    "p99_ms": 42.2505,
+    "workers": 1
+  },
+  {
+    "count": 100,
+    "mode": "signed_http",
+    "ops_per_sec": 37.99,
+    "p50_ms": 95.8126,
+    "p95_ms": 160.2311,
+    "p99_ms": 175.3676,
+    "workers": 4
+  }
+]
