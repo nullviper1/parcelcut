@@ -8,9 +8,16 @@ KIND="$RUNNER_TEMP/kind"
 trap '"$KIND" delete cluster --name pc-test' EXIT
 test "$(kubectl config current-context)" = kind-pc-test
 docker pull postgres:17-alpine
-"$KIND" load docker-image parcelcut:local postgres:17-alpine --name pc-test
+# Export only the runner architecture. Multi-platform indexes can reference
+# layers that are absent from the hosted Docker containerd content store.
+for image in parcelcut:local postgres:17-alpine; do
+  archive="$RUNNER_TEMP/${image%%:*}.tar"
+  docker image save --platform linux/amd64 --output "$archive" "$image"
+  "$KIND" load image-archive "$archive" --name pc-test
+done
 kubectl create namespace pc-trial
 pc() { kubectl --namespace pc-trial "$@"; }
+trap 'pc get pods -o wide || true; pc get events --sort-by=.metadata.creationTimestamp | tail -20 || true' ERR
 umask 077
 python -c 'from pathlib import Path; import secrets; p=secrets.token_urlsafe(32); Path("private/password").write_text(p); Path("private/url").write_text("postgresql+psycopg://merchant:"+p+"@pc-postgres:5432/ledger")'
 pc create secret generic pc-test --from-file=password=private/password
