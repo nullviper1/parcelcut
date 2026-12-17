@@ -30,6 +30,6 @@ services:
     networks: [local]
 networks:
   local:
-    internal: true
+    driver: bridge
 volumes:
   ledger: {}

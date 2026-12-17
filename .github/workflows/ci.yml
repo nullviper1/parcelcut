@@ -54,6 +54,7 @@ jobs:
           docker compose build
           docker compose run --rm api python -m app.server
           docker compose up -d --wait --wait-timeout 90
+          curl -fsS --retry 8 --retry-all-errors --retry-delay 1 http://127.0.0.1:8377/ready
           python -I scripts/sdk_check.py
           python -m scripts.smoke --url http://127.0.0.1:8377
           docker compose restart api
