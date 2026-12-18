@@ -2,6 +2,33 @@
 
 An order-status bot needs a number, a state and a date. The store API also returns the buyer's address, notes and billing details. Which fields will the bot see after the next release?
 
+## An order from a different account
+
+The order belongs to customer 42. A request for customer 41 gets no fields back, including otherwise shareable order details.
+
+```text
+Mismatched account binding expected 41 received 42
+accepted False output None rules ['R2', 'R3', 'R4']
+```
+
+<details>
+<summary>Reproduce this example</summary>
+
+Run from the repository root with the development dependencies installed. This example uses synthetic data.
+
+```bash
+python - <<'PY'
+from scripts.evaluate import source, compile_contract, project, load
+case = load('fixtures/benchmark_data.json')[9]
+order = case['order']
+print(case['case'], 'expected', 41, 'received', order['customer_id'])
+result = project(compile_contract(*source()), case['purpose'], 41, 9001, order, authorized=True)
+print('accepted', result.accepted, 'output', result.data, 'rules', sorted(result.gaps))
+PY
+```
+
+</details>
+
 Parcelcut compiles a merchant's OpenAPI response and field policy into two closed views. It checks proposed changes in CI and enforces the approved view inside the merchant network.
 
 [Install](#run-the-pilot) · [Python integration](docs/integration.md) · [Deployment](docs/runbook.md) · [Measured results](#results) · [Release files](https://github.com/nullviper1/parcelcut/releases/tag/v1.0.0)
